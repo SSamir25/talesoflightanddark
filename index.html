@@ -60,7 +60,16 @@ header{position:sticky;top:0;z-index:10;background:#0b0b0ff2;border-bottom:1px s
 .card.best{border:2px solid var(--gold);background:#1c1810}
 .badge{position:absolute;top:-13px;left:20px;background:var(--gold);color:#1a1000;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
 .card h3{font-size:22px}
-.price{font:800 38px/1.3 Manrope,sans-serif;color:var(--gold);margin:6px 0 12px}
+.prow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}
+.price{font:800 38px/1.3 Manrope,sans-serif;color:var(--gold)}
+.pill{background:#ffb34a22;border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}
+.cmp{color:var(--fade);font-size:14px;margin:0 0 12px}
+.buyers{margin-top:20px;display:inline-block;padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:#0b0b0fcc;font-weight:800}
+.revs{display:grid;gap:16px}
+.rev{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.rev blockquote{margin:0 0 14px;font-size:17px}
+.rev figcaption{color:var(--fade);font-size:14px}.rev figcaption b{color:#fff9f0}
+@media(min-width:760px){.revs{grid-template-columns:1fr 1fr}}
 .card ul{padding-left:20px;margin-bottom:22px;color:#ece9f0;flex:1}
 .card li{margin-bottom:6px}
 .note{color:var(--fade);font-size:15px;max-width:70ch}
@@ -93,6 +102,23 @@ footer p{margin-bottom:8px;max-width:75ch}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(6,1fr)}.demo{grid-template-columns:300px 1fr}}
 @media(max-width:380px){.brand span{display:none}.nav .btn{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.sticky{transition:none}}
+.inl{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sform{max-width:820px;display:grid;gap:16px}
+.fgrid{display:grid;gap:16px;align-items:start}
+.sform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.sform small{font-weight:500;color:var(--fade);font-size:13px}
+.sform input,.sform select,.sform textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--panel);color:#fff9f0;border:1px solid #ffffff55;border-radius:10px;font:500 16px/1.4 Manrope,Arial,sans-serif}
+.sform textarea{resize:vertical}
+.sform input:focus-visible,.sform select:focus-visible,.sform textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sform input:user-invalid,.sform select:user-invalid,.sform textarea:user-invalid{border-color:#ff8a80}
+@supports not selector(:user-invalid){.sform .touched:invalid{border-color:#ff8a80}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.honest.safe{max-width:none}
+.serr{color:#ffb4ab;font-weight:700}.serr a{text-decoration:underline}
+.sok{max-width:820px;padding:22px;border:2px solid var(--gold);border-radius:14px;background:#1c1810;font-weight:700}
+.sform .btn{justify-self:start;cursor:pointer}.sform .btn:disabled{opacity:.6;cursor:wait}
+@media(min-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -111,6 +137,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <h1 lang="hi">अपनी 3D कहानी खुद बनाइए</h1>
 <p class="sub">The same skills we use to make our Hindi God &amp; Horror 3D shorts: script, shot list, voice direction, 3D scene, captions and MP4.</p>
 <div class="ctas"><a class="btn gold" href="#store">Get the skill</a><a class="btn outline" href="https://www.instagram.com/talesoflightanddark/reels/" target="_blank" rel="noopener">Watch the shorts</a></div>
+<div class="buyers" id="buyers" hidden></div>
 </div></div>
 
 <section id="made"><div class="wrap">
@@ -130,11 +157,18 @@ footer p{margin-bottom:8px;max-width:75ch}
 <h2>Ab aap banaiye</h2>
 <p class="lead">Pick the skill you need for your next short, or take both in one ZIP.</p>
 <div class="cards">
-<article class="card"><h3>Audio &amp; Voice</h3><div class="price">₹199</div><ul><li>Hindi dialogue and voice direction</li><li>Character and recording guides</li><li>Timed voice, sound effects and music mixer</li></ul><a class="btn outline buy" data-key="audio" data-price="199">Buy — ₹199</a></article>
-<article class="card"><h3>3D Video</h3><div class="price">₹399</div><ul><li>Editable Three.js scenes and character rigs</li><li>5 full-size Hanuman Ji references</li><li>Hindi captions, covers and MP4 tools</li></ul><a class="btn outline buy" data-key="video" data-price="399">Buy — ₹399</a></article>
-<article class="card best"><span class="badge">Best value — save ₹99</span><h3>Complete Bundle</h3><div class="price">₹499</div><ul><li>Everything in Audio &amp; Voice</li><li>Everything in 3D Video</li><li>Both skills together in one ZIP</li></ul><a class="btn gold buy" data-key="bundle" data-price="499">Buy — ₹499</a></article>
+<article class="card"><h3>Audio &amp; Voice</h3><div class="prow"><div class="price">₹199</div><span class="pill">Save ₹100</span></div><div class="cmp">Similar kits elsewhere <s>₹299</s></div><ul><li>Hindi dialogue and voice direction</li><li>Character and recording guides</li><li>Timed voice, sound effects and music mixer</li></ul><a class="btn outline buy" data-key="audio" data-price="199">Buy — ₹199</a></article>
+<article class="card"><h3>3D Video</h3><div class="prow"><div class="price">₹399</div><span class="pill">Save ₹100</span></div><div class="cmp">Similar kits elsewhere <s>₹499</s></div><ul><li>Editable Three.js scenes and character rigs</li><li>5 full-size Hanuman Ji references</li><li>Hindi captions, covers and MP4 tools</li></ul><a class="btn outline buy" data-key="video" data-price="399">Buy — ₹399</a></article>
+<article class="card best"><span class="badge">Best value</span><h3>Complete Bundle</h3><div class="prow"><div class="price">₹499</div><span class="pill">Save ₹299</span></div><div class="cmp">Similar kits elsewhere <s>₹798</s></div><ul><li>Everything in Audio &amp; Voice</li><li>Everything in 3D Video</li><li>Both skills together in one ZIP</li></ul><a class="btn gold buy" data-key="bundle" data-price="499">Buy — ₹499</a></article>
 </div>
 <p class="note">One-time payment via Razorpay (UPI, cards, netbanking). Enter your email at checkout — we verify the payment and email your ZIP. Delivery is manual, not instant.</p>
+<p class="note"><a class="inl" href="#support">Payment problem? Raise a ticket →</a></p>
+</div></section>
+
+<section id="reviews" hidden><div class="wrap">
+<div class="eyebrow">From creators</div>
+<h2>What buyers say</h2>
+<div class="revs" id="revs"></div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -166,7 +200,32 @@ footer p{margin-bottom:8px;max-width:75ch}
 <details><summary>Are voices included?</summary><p>Supply your own recordings. Timestamped audio can drive Hindi word highlighting and mouth movement. Manual subtitles also work. No voice subscriptions, API credits or recordings are included.</p></details>
 <details><summary>Can I use Audio &amp; Voice on its own?</summary><p>Yes. Use it to prepare dialogue, direct voices and mix your recordings into a WAV file. The local mixer requires Python and FFmpeg. You can use the finished audio with any video editor.</p></details>
 <details><summary>How will I receive my purchase?</summary><p>Choose a pack and enter your delivery email at Razorpay checkout. After we manually verify the payment, we'll send the matching ZIP to that address. Keep your payment ID for reference. Delivery is not instant.</p></details>
+<details><summary>I paid but didn't get my ZIP — what now?</summary><p>Raise a ticket in the Support section below with your Razorpay payment ID. We check the payment and reply by email.</p></details>
 <details><summary>Does it work on phone?</summary><p>You can buy and watch the shorts on your phone. Making films needs a computer.</p></details>
+</div></section>
+<section id="support"><div class="wrap">
+<div class="eyebrow">Support</div>
+<h2>Payment issue? Raise a ticket</h2>
+<p class="lead">Tell us what happened and we'll reply to the email you enter.</p>
+<form id="sform" class="sform" novalidate>
+<div class="fgrid">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Email used at Razorpay checkout<input name="email" type="email" required autocomplete="email"></label>
+<label>WhatsApp / phone (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+<label>Pack<select name="pack" required><option value="">Select…</option><option>Audio &amp; Voice — ₹199</option><option>3D Video — ₹399</option><option>Complete Bundle — ₹499</option><option>Not sure</option></select></label>
+<label>What went wrong?<select name="issue" required><option value="">Select…</option><option>Paid but didn't receive the ZIP</option><option>Money debited but payment showed failed</option><option>Charged more than once</option><option>ZIP is wrong or won't open</option><option>Refund request</option><option>Other</option></select></label>
+<label>Razorpay Payment ID (optional)<input name="payment_id" placeholder="pay_XXXXXXXXXXXXXX" pattern="pay_[A-Za-z0-9]{6,}" autocomplete="off"><small>In the Razorpay receipt email. Starts with pay_.</small></label>
+<label>UPI / bank reference (UTR) (optional)<input name="utr" autocomplete="off"></label>
+<label>Payment date (optional)<input name="paid_on" type="date"></label>
+<label>Amount debited (₹) (optional)<input name="amount" type="number" min="1" inputmode="decimal"></label>
+</div>
+<label class="full">Details<textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+<ul class="honest safe"><li>Never share your card number, CVV, UPI PIN or OTP — we will never ask for them.</li></ul>
+<div id="serr" class="serr" aria-live="polite"></div>
+<button class="btn gold" type="submit" id="sbtn">Submit ticket</button>
+</form>
+<div id="sok" class="sok" hidden tabindex="-1"></div>
 </div></section>
 </main>
 
@@ -179,12 +238,16 @@ footer p{margin-bottom:8px;max-width:75ch}
 <p>Paid packs are for a single buyer; you may use them for your own and client work but not resell or share the files.</p>
 <p>Refunds: no refunds after the ZIP is delivered; full refund if we fail to deliver.</p>
 <p>Payments are processed by Razorpay. We never ask for your PIN or OTP.</p>
+<p><a class="inl" href="#support">Support</a></p>
 <p>© 2026 Tales Of Light And Dark</p>
 </div></footer>
 
 <div class="sticky" id="sticky"><a class="btn gold" href="#store">Get the skill — from ₹199</a></div>
 
 <script>
+const BUYERS = 0 // real number of buyers who received their ZIP; update after each fulfilled order. Badge is hidden while 0.
+const TESTIMONIALS = [] // real buyer quotes only, with their permission: { quote: '…', name: 'First name', handle: '@insta (optional)', pack: 'Complete Bundle' }
+const SUPPORT_ENDPOINT = 'https://formsubmit.co/ajax/talesoflightanddark@gmail.com' // after activating, replace the email with FormSubmit's random string
 const PAYMENT_LINKS = { audio: 'https://rzp.io/rzp/co6Kr8hD', video: 'https://rzp.io/rzp/lgCM7TN', bundle: 'https://rzp.io/rzp/KpZFUl1C' } // each must be a Razorpay Payment Page/Link for the exact amount
 const IG='https://www.instagram.com/talesoflightanddark/reels/'
 const FILMS=[['laddu','Laddu Kyun Lautaya?','लड्डू क्यों लौटाया?'],['peeche','Peechhe Mat Dekhna!','पीछे मत देखना!'],['mahakaal','Meri Umr Kise Mili?','मेरी उम्र किसे मिली?'],['gaon','Pishachon Ka Gaon','पिशाचों का गाँव'],['kanha','Kanha Ne Jhootha Kaha?','कान्हा ने झूठा कहा?'],['parchhai','Parchhai Kiski Thi?','परछाई किसकी थी?']]
@@ -219,6 +282,45 @@ if('IntersectionObserver' in window){
  }},{threshold:.5}).observe(v)
 }
 icon()
+// buyers + testimonials
+if(Number.isInteger(BUYERS)&&BUYERS>=1){const b=document.getElementById('buyers');b.textContent='✓ '+BUYERS+(BUYERS===1?' creator already got the kit':' creators already got the kit');b.hidden=false}
+if(TESTIMONIALS.length){
+ const box=document.getElementById('revs')
+ for(const t of TESTIMONIALS){
+  const f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption'),n=document.createElement('b')
+  f.className='rev';q.textContent='“'+t.quote+'”';n.textContent=t.name;c.append(n)
+  if(t.handle)c.append(' · '+t.handle)
+  if(t.pack)c.append(' · '+t.pack)
+  f.append(q,c);box.append(f)
+ }
+ document.getElementById('reviews').hidden=false
+}
+// support form
+const sform=document.getElementById('sform'),sbtn=document.getElementById('sbtn'),serr=document.getElementById('serr'),sok=document.getElementById('sok')
+sform.addEventListener("focusout",e=>e.target.classList&&e.target.classList.add("touched"))
+sform.elements.paid_on.max=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
+function ticketRef(){const d=new Date(),p=n=>String(n).padStart(2,'0'),c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',r=crypto.getRandomValues(new Uint8Array(4));return 'TLD-'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'-'+[...r].map(x=>c[x%36]).join('')}
+function showOk(text){sform.hidden=true;sok.hidden=false;sok.textContent=text;sok.focus()}
+sform.addEventListener('submit',async e=>{
+ e.preventDefault();serr.textContent='';for(const el of sform.elements)el.classList.add('touched')
+ if(!sform.reportValidity())return
+ const f=sform.elements,email=f.email.value.trim()
+ if(f._honey.value){showOk('Ticket submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.');return}
+ const ticket=ticketRef(),body={}
+ for(const k of ['name','email','phone','pack','issue','payment_id','utr','paid_on','amount','message'])body[k]=f[k].value.trim()
+ body.ticket=ticket;body._subject='Support '+ticket+': '+body.issue+' — '+body.pack;body._replyto=email;body._template='table'
+ sbtn.disabled=true;const label=sbtn.textContent;sbtn.textContent='Sending…'
+ try{
+  const res=await fetch(SUPPORT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+  const data=await res.json().catch(()=>({}))
+  if(!(res.ok&&(data.success===true||data.success==='true')))throw new Error('failed')
+  showOk('Ticket '+ticket+' submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.')
+ }catch{
+  serr.textContent="Couldn't send your ticket. Please try again, or DM us on Instagram with your payment ID. "
+  const a=document.createElement('a');a.href='https://www.instagram.com/talesoflightanddark/';a.target='_blank';a.rel='noopener';a.textContent='Instagram';serr.append(a)
+  sbtn.disabled=false;sbtn.textContent=label
+ }
+})
 // sticky bar
 const st=document.getElementById('sticky'),store=document.getElementById('store')
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{st.classList.toggle('off',es[0].isIntersecting)},{threshold:.15}).observe(store)
