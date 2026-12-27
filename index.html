@@ -38,9 +38,9 @@ header{position:sticky;top:0;z-index:10;background:#0b0b0ff2;border-bottom:1px s
 .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .icon:hover{background:#ffffff14}
 .nav .btn{min-height:40px;padding:0 16px;font-size:14px}
-.hero{position:relative;padding:0;min-height:560px;display:flex;align-items:center;background:#000 url(media/banner.jpg) center/cover}
+.hero{position:relative;padding:0;min-height:560px;display:flex;align-items:center;background:#000 url(media/banner.jpg) 70% center/cover}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0fee 0%,#0b0b0fb0 55%,#0b0b0f66),linear-gradient(0deg,var(--base),transparent 40%)}
-.hero .wrap{position:relative;padding-block:72px}
+.hero .wrap{position:relative;padding-block:72px;width:100%}
 .hero h1{font:400 clamp(40px,9vw,76px)/1.25 Yatra,serif;margin-bottom:16px;max-width:14ch}
 .hero p.sub{color:#ece9f0;font-size:clamp(16px,2.4vw,19px);max-width:56ch;margin-bottom:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -101,15 +101,16 @@ footer p{margin-bottom:8px;max-width:75ch}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(6,1fr)}.demo{grid-template-columns:300px 1fr}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.sticky{transition:none}}
 .inl{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.stats{margin-top:28px;max-width:560px}
+.stats{margin-top:28px;max-width:640px}
+.shead{font:800 clamp(20px,3.2vw,26px)/1.2 Manrope,sans-serif;color:#fff;border-left:4px solid var(--gold);padding-left:12px;margin-bottom:14px}
 .sgroups{display:grid;gap:16px;grid-template-columns:1fr 1fr}
-.sname{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:8px;min-height:32px}
+.sname{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;margin-bottom:8px;min-height:32px}
 .stiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#0b0b0fcc;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
-.stat b{display:block;color:var(--gold);font:800 clamp(18px,5vw,26px)/1.2 Manrope,sans-serif}
-.stat span{color:var(--fade);font-size:13px}
+.stat{background:#0b0b0fe6;border:1px solid #f5b54766;border-radius:14px;padding:14px;min-width:0}
+.stat b{display:block;color:var(--gold);font:800 clamp(28px,6vw,36px)/1.1 Manrope,sans-serif}
+.stat span{color:#ece9f0;font-size:14px}
 .snote{color:var(--fade);font-size:13px;margin-top:10px}
-@media(max-width:520px){.sgroups{grid-template-columns:1fr}}
+@media(max-width:680px){.sgroups{grid-template-columns:1fr}}
 .brand span{overflow:visible;text-overflow:clip}
 .help .s{display:none}
 @media(max-width:559px){
@@ -146,7 +147,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <h1 lang="hi">अपनी 3D कहानी खुद बनाइए</h1>
 <p class="sub">The same skills we use to make our Hindi God &amp; Horror 3D shorts: script, shot list, voice direction, 3D scene, captions and MP4.</p>
 <div class="ctas"><a class="btn gold" href="#store">Get the skill</a><a class="btn outline" href="https://www.instagram.com/talesoflightanddark/reels/" target="_blank" rel="noopener">Watch the shorts</a></div>
-<div class="stats"><div class="sgroups"><div class="sgroup"><a class="sname" href="https://www.youtube.com/channel/UC9r-KjdX-HHWocAmurzyToQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>YouTube</a><div class="stiles"><div class="stat"><b>2,000+</b><span>subscribers</span></div><div class="stat"><b>~1M</b><span>views</span></div></div></div><div class="sgroup"><a class="sname" href="https://www.instagram.com/talesoflightanddark/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</a><div class="stiles"><div class="stat"><b>8,000+</b><span>followers</span></div><div class="stat"><b>10M+</b><span>views</span></div></div></div></div><p class="snote">In the channel's first week · as of 28 Dec 2026</p></div>
+<div class="stats"><p class="shead">In less than 7 days</p><div class="sgroups"><div class="sgroup"><a class="sname" href="https://www.youtube.com/channel/UC9r-KjdX-HHWocAmurzyToQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>YouTube</a><div class="stiles"><div class="stat"><b>2,000+</b><span>subscribers</span></div><div class="stat"><b>~1M</b><span>views</span></div></div></div><div class="sgroup"><a class="sname" href="https://www.instagram.com/talesoflightanddark/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</a><div class="stiles"><div class="stat"><b>8,000+</b><span>followers</span></div><div class="stat"><b>10M+</b><span>views</span></div></div></div></div><p class="snote">Across both channels · as of 28 Dec 2026</p></div>
 <div class="buyers" id="buyers" hidden></div>
 </div></div>
 
@@ -180,9 +181,9 @@ footer p{margin-bottom:8px;max-width:75ch}
 <div class="eyebrow">1:1 with the creator</div>
 <h2>Make your first reel with me</h2>
 <p>Personal guidance on your first reel. I'll help you execute your idea, we build your first reel together, and I teach you how it's done along the way.</p>
-<ul class="gl"><li>Bring your own story idea</li><li>We build the reel together, step by step</li><li>Learn how it's done so you can make the next one yourself</li></ul>
+<ul class="gl"><li>Tell me what you want to make — no fixed idea needed</li><li>We build the reel together, step by step</li><li>Learn how it's done so you can make the next one yourself</li></ul>
 </div>
-<div class="gbuy"><div class="price">₹2,499</div><a class="btn gold buy" data-key="guidance">Book — ₹2,499</a><a class="btn outline" href="request.html">Already paid? Share your idea →</a><p class="note">Pay on Razorpay, then share your idea and payment ID — I'll reply to get started.</p></div>
+<div class="gbuy"><div class="price">₹2,499</div><a class="btn gold buy" data-key="guidance">Book — ₹2,499</a><a class="btn outline" href="request.html">Already paid? Let's talk →</a><p class="note">Pay on Razorpay, then tell me what you want to talk about and build — I'll reply to get started.</p></div>
 </div></div></section>
 
 <section id="reviews" hidden><div class="wrap">
@@ -221,7 +222,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <details><summary>Can I use Audio &amp; Voice on its own?</summary><p>Yes. Use it to prepare dialogue, direct voices and mix your recordings into a WAV file. The local mixer requires Python and FFmpeg. You can use the finished audio with any video editor.</p></details>
 <details><summary>How will I receive my purchase?</summary><p>Choose a pack and enter your delivery email at Razorpay checkout. After we manually verify the payment, we'll send the matching ZIP to that address. Keep your payment ID for reference. Delivery is not instant.</p></details>
 <details><summary>I paid but didn't get my ZIP — what now?</summary><p><a class="inl" href="support.html">Raise a ticket</a> on the support page with your Razorpay payment ID. We check the payment and reply by email.</p></details>
-<details><summary>Can you help me make my first reel?</summary><p>Yes — <a class="inl" href="#guidance">book personal guidance</a> (₹2,499) above. After paying, share your idea and payment ID and I'll reply to get started.</p></details>
+<details><summary>Can you help me make my first reel?</summary><p>Yes — <a class="inl" href="#guidance">book personal guidance</a> (₹2,499) above. After paying, tell me what you want to talk about and build, and I'll reply to get started.</p></details>
 <details><summary>Does it work on phone?</summary><p>You can buy and watch the shorts on your phone. Making films needs a computer.</p></details>
 </div></section>
 </main>

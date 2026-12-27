@@ -175,8 +175,8 @@ footer p{margin-bottom:8px;max-width:75ch}
 <label>Your name<input name="name" required autocomplete="name"></label>
 <label>Email used at Razorpay checkout<input name="email" type="email" required autocomplete="email"></label>
 <label>WhatsApp / phone (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
-<label>Pack<select name="pack" required><option value="">Select…</option><option>Audio &amp; Voice — ₹199</option><option>3D Video — ₹399</option><option>Complete Bundle — ₹499</option><option>Not sure</option></select></label>
-<label>What went wrong?<select name="issue" required><option value="">Select…</option><option>Paid but didn't receive the ZIP</option><option>Money debited but payment showed failed</option><option>Charged more than once</option><option>ZIP is wrong or won't open</option><option>Refund request</option><option>Other</option></select></label>
+<label>Pack<select name="pack" required><option value="">Select…</option><option>Audio &amp; Voice — ₹199</option><option>3D Video — ₹399</option><option>Complete Bundle — ₹499</option><option>Personal guidance — ₹2,499</option><option>Not sure</option></select></label>
+<label>What went wrong?<select name="issue" required><option value="">Select…</option><option>Paid but didn't receive the ZIP</option><option>Paid for guidance but haven't heard back</option><option>Money debited but payment showed failed</option><option>Charged more than once</option><option>ZIP is wrong or won't open</option><option>Refund request</option><option>Other</option></select></label>
 <label>Razorpay Payment ID (optional)<input name="payment_id" placeholder="pay_XXXXXXXXXXXXXX" pattern="pay_[A-Za-z0-9]{6,}" autocomplete="off"><small>In the Razorpay receipt email. Starts with pay_.</small></label>
 <label>UPI / bank reference (UTR) (optional)<input name="utr" autocomplete="off"></label>
 <label>Payment date (optional)<input name="paid_on" type="date"></label>
@@ -230,7 +230,7 @@ sform.addEventListener('submit',async e=>{
   sbtn.disabled=false;sbtn.textContent=label
  }
 })
-{const q=new URLSearchParams(location.search).get('pack'),m={audio:'Audio & Voice — ₹199',video:'3D Video — ₹399',bundle:'Complete Bundle — ₹499'};if(m[q])sform.elements.pack.value=m[q]}
+{const q=new URLSearchParams(location.search).get('pack'),m={audio:'Audio & Voice — ₹199',video:'3D Video — ₹399',bundle:'Complete Bundle — ₹499',guidance:'Personal guidance — ₹2,499'};if(m[q])sform.elements.pack.value=m[q]}
 </script>
 </body>
 </html>
