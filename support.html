@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support — Tales Of Light And Dark</title>
+<meta name="description" content="Raise a payment support ticket for the Tales Of Light And Dark skill kit.">
+<link rel="icon" href="media/emblem.png">
+<style>
+
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Yatra;src:url(fonts/yatra.woff2);font-display:swap}
+:root{--base:#0b0b0f;--panel:#15151c;--gold:#ffb34a;--line:#ffffff24;--fade:#c9c7d0;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul{margin:0}
+body{background:var(--base);color:#fff9f0;font:500 16px/1.6 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+img,video{display:block;max-width:100%}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1180px;margin:auto;padding-inline:20px}
+section{padding:56px 0}
+h2{font:700 clamp(26px,5vw,38px)/1.2 Manrope,sans-serif;margin-bottom:12px}
+.eyebrow{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.lead{color:var(--fade);max-width:62ch;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;border:2px solid var(--gold)}
+.btn.gold{background:var(--gold);color:#1a1000}
+.btn.outline{color:#fff9f0}
+.btn.outline:hover{background:#ffffff14}
+.btn.gold:hover{background:#ffc470}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;background:transparent;color:var(--fade);border-color:var(--line)}
+header{position:sticky;top:0;z-index:10;background:#0b0b0ff2;border-bottom:1px solid #ffffff14}
+.bar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font:700 17px/1.1 Cinzel,serif;white-space:nowrap;min-width:0}
+.brand img{width:34px;height:34px;flex:none}
+.nav{flex:none;display:flex;align-items:center;gap:6px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.icon:hover{background:#ffffff14}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.hero{position:relative;padding:0;min-height:560px;display:flex;align-items:center;background:#000 url(media/banner.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0fee 0%,#0b0b0fb0 55%,#0b0b0f66),linear-gradient(0deg,var(--base),transparent 40%)}
+.hero .wrap{position:relative;padding-block:72px}
+.hero h1{font:400 clamp(40px,9vw,76px)/1.25 Yatra,serif;margin-bottom:16px;max-width:14ch}
+.hero p.sub{color:#ece9f0;font-size:clamp(16px,2.4vw,19px);max-width:56ch;margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.demo{display:grid;gap:24px;align-items:center;margin-bottom:28px}
+.vid{position:relative;max-width:300px;margin:auto;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.demotext h3{font:400 32px/1.3 Yatra,serif;margin-bottom:10px}.demotext p{color:#ece9f0;margin-bottom:16px;max-width:56ch}.demotext h4{font-size:14px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}.demotext ul{padding-left:20px;margin-bottom:20px;color:#ece9f0}.demotext li{margin-bottom:4px}
+.pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:#000000b0;display:grid;place-items:center;border:1px solid #fff4}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0}
+.grid a{display:block;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.grid a:hover{border-color:var(--gold)}
+.grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.grid span{display:block;padding:8px 10px;font-size:14px;font-weight:700}
+.cards{display:grid;gap:16px;margin-bottom:20px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.card.best{border:2px solid var(--gold);background:#1c1810}
+.badge{position:absolute;top:-13px;left:20px;background:var(--gold);color:#1a1000;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
+.card h3{font-size:22px}
+.prow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}
+.price{font:800 38px/1.3 Manrope,sans-serif;color:var(--gold)}
+.pill{background:#ffb34a22;border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}
+.cmp{color:var(--fade);font-size:14px;margin:0 0 12px}
+.buyers{margin-top:20px;display:inline-block;padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:#0b0b0fcc;font-weight:800}
+.revs{display:grid;gap:16px}
+.rev{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.rev blockquote{margin:0 0 14px;font-size:17px}
+.rev figcaption{color:var(--fade);font-size:14px}.rev figcaption b{color:#fff9f0}
+@media(min-width:760px){.revs{grid-template-columns:1fr 1fr}}
+.card ul{padding-left:20px;margin-bottom:22px;color:#ece9f0;flex:1}
+.card li{margin-bottom:6px}
+.note{color:var(--fade);font-size:15px;max-width:70ch}
+.steps{display:grid;gap:16px;counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1a1000;font-weight:800;margin-bottom:10px}
+.steps code{background:#ffffff18;padding:1px 6px;border-radius:5px;font-size:.92em}
+.honest{list-style:none;padding:0;display:grid;gap:10px;max-width:760px}
+.honest li{padding:14px 16px 14px 44px;position:relative;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
+.honest li::before{content:"!";position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1000;font-weight:800;text-align:center;line-height:22px;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;max-width:820px}
+summary{cursor:pointer;padding:16px 18px;font-weight:700}
+details p{padding:0 18px 16px;color:var(--fade)}
+footer{border-top:1px solid #ffffff14;padding:40px 0 100px;color:var(--fade);font-size:14px}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+footer p{margin-bottom:8px;max-width:75ch}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0b0b0ff5;border-top:1px solid var(--line);transition:transform .25s}
+.sticky.off{transform:translateY(110%);visibility:hidden}
+.sticky .btn{width:100%}
+@media(min-width:760px){
+ .demo{grid-template-columns:300px 1fr;gap:40px}
+ .vid{margin:0}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .cards{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .sticky{display:none}
+ footer{padding-bottom:40px}
+ .brand{font-size:20px}
+}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(6,1fr)}.demo{grid-template-columns:300px 1fr}}
+@media(max-width:380px){.brand span{display:none}.nav .btn{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.sticky{transition:none}}
+.inl{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sform{max-width:820px;display:grid;gap:16px}
+.fgrid{display:grid;gap:16px;align-items:start}
+.sform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.sform small{font-weight:500;color:var(--fade);font-size:13px}
+.sform input,.sform select,.sform textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--panel);color:#fff9f0;border:1px solid #ffffff55;border-radius:10px;font:500 16px/1.4 Manrope,Arial,sans-serif}
+.sform textarea{resize:vertical}
+.sform input:focus-visible,.sform select:focus-visible,.sform textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sform input:user-invalid,.sform select:user-invalid,.sform textarea:user-invalid{border-color:#ff8a80}
+@supports not selector(:user-invalid){.sform .touched:invalid{border-color:#ff8a80}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.honest.safe{max-width:none}
+.serr{color:#ffb4ab;font-weight:700}.serr a{text-decoration:underline}
+.sok{max-width:820px;padding:22px;border:2px solid var(--gold);border-radius:14px;background:#1c1810;font-weight:700}
+.sform .btn{justify-self:start;cursor:pointer}.sform .btn:disabled{opacity:.6;cursor:wait}
+@media(min-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+.stats{margin-top:28px;max-width:560px}
+.sgroups{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.sname{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:8px;min-height:32px}
+.stiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#0b0b0fcc;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.stat b{display:block;color:var(--gold);font:800 clamp(18px,5vw,26px)/1.2 Manrope,sans-serif}
+.stat span{color:var(--fade);font-size:13px}
+.snote{color:var(--fade);font-size:13px;margin-top:10px}
+@media(max-width:520px){.sgroups{grid-template-columns:1fr}}
+.brand span{overflow:visible;text-overflow:clip}
+.help .s{display:none}
+@media(max-width:559px){
+ .nav .icon{display:none}
+ .nav .btn{white-space:nowrap;min-height:40px;padding:0 14px;font-size:14px}
+ .brand{font-size:15px;white-space:normal;flex:1 1 auto}
+ .brand span{white-space:normal;line-height:1.15}
+ .help .l{display:none}.help .s{display:inline}
+}
+@media(max-width:370px){.brand span{display:none}.brand{flex:none}.nav .btn{padding:0 10px}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.inl{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sform{max-width:820px;display:grid;gap:16px}
+.fgrid{display:grid;gap:16px;align-items:start}
+.sform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.sform small{font-weight:500;color:var(--fade);font-size:13px}
+.sform input,.sform select,.sform textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--panel);color:#fff9f0;border:1px solid #ffffff55;border-radius:10px;font:500 16px/1.4 Manrope,Arial,sans-serif}
+.sform textarea{resize:vertical}
+.sform input:focus-visible,.sform select:focus-visible,.sform textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sform input:user-invalid,.sform select:user-invalid,.sform textarea:user-invalid{border-color:#ff8a80}
+@supports not selector(:user-invalid){.sform .touched:invalid{border-color:#ff8a80}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.honest.safe{max-width:none}
+.serr{color:#ffb4ab;font-weight:700}.serr a{text-decoration:underline}
+.sok{max-width:820px;padding:22px;border:2px solid var(--gold);border-radius:14px;background:#1c1810;font-weight:700}
+.sform .btn{justify-self:start;cursor:pointer}.sform .btn:disabled{opacity:.6;cursor:wait}
+@media(min-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="index.html" class="brand" aria-label="Tales Of Light And Dark"><img src="media/emblem.png" alt="" width="34" height="34"><span>Tales Of Light And Dark</span></a>
+<nav class="nav" aria-label="Main">
+<a class="btn gold" href="index.html#store">Get the skill</a>
+</nav></div></header>
+<main id="top">
+<section id="support"><div class="wrap">
+<p><a class="inl" href="index.html">← Back to the kit</a></p>
+<div class="eyebrow">Support</div>
+<h2>Payment issue? Raise a ticket</h2>
+<p class="lead">Tell us what happened and we'll reply to the email you enter.</p>
+<form id="sform" class="sform" novalidate>
+<div class="fgrid">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Email used at Razorpay checkout<input name="email" type="email" required autocomplete="email"></label>
+<label>WhatsApp / phone (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+<label>Pack<select name="pack" required><option value="">Select…</option><option>Audio &amp; Voice — ₹199</option><option>3D Video — ₹399</option><option>Complete Bundle — ₹499</option><option>Not sure</option></select></label>
+<label>What went wrong?<select name="issue" required><option value="">Select…</option><option>Paid but didn't receive the ZIP</option><option>Money debited but payment showed failed</option><option>Charged more than once</option><option>ZIP is wrong or won't open</option><option>Refund request</option><option>Other</option></select></label>
+<label>Razorpay Payment ID (optional)<input name="payment_id" placeholder="pay_XXXXXXXXXXXXXX" pattern="pay_[A-Za-z0-9]{6,}" autocomplete="off"><small>In the Razorpay receipt email. Starts with pay_.</small></label>
+<label>UPI / bank reference (UTR) (optional)<input name="utr" autocomplete="off"></label>
+<label>Payment date (optional)<input name="paid_on" type="date"></label>
+<label>Amount debited (₹) (optional)<input name="amount" type="number" min="1" inputmode="decimal"></label>
+</div>
+<label class="full">Details<textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+<ul class="honest safe"><li>Never share your card number, CVV, UPI PIN or OTP — we will never ask for them.</li></ul>
+<div id="serr" class="serr" aria-live="polite"></div>
+<button class="btn gold" type="submit" id="sbtn">Submit ticket</button>
+</form>
+<div id="sok" class="sok" hidden tabindex="-1"></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="top">
+<a href="index.html" class="brand" aria-label="Tales Of Light And Dark"><img src="media/emblem.png" alt="" width="34" height="34"><span>Tales Of Light And Dark</span></a>
+<nav class="nav" aria-label="Social"><a class="icon" href="https://www.instagram.com/talesoflightanddark/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
+<a class="icon" href="https://www.youtube.com/channel/UC9r-KjdX-HHWocAmurzyToQ" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a></nav>
+</div>
+<p>Paid packs are for a single buyer; you may use them for your own and client work but not resell or share the files.</p>
+<p>Refunds: no refunds after the ZIP is delivered; full refund if we fail to deliver.</p>
+<p>Payments are processed by Razorpay. We never ask for your PIN or OTP.</p>
+<p>© 2026 Tales Of Light And Dark</p>
+</div></footer>
+<script src="config.js"></script>
+<script>
+// support form
+const sform=document.getElementById('sform'),sbtn=document.getElementById('sbtn'),serr=document.getElementById('serr'),sok=document.getElementById('sok')
+sform.addEventListener("focusout",e=>e.target.classList&&e.target.classList.add("touched"))
+sform.elements.paid_on.max=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
+function ticketRef(){const d=new Date(),p=n=>String(n).padStart(2,'0'),c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',r=crypto.getRandomValues(new Uint8Array(4));return 'TLD-'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'-'+[...r].map(x=>c[x%36]).join('')}
+function showOk(text){sform.hidden=true;sok.hidden=false;sok.textContent=text;sok.focus()}
+sform.addEventListener('submit',async e=>{
+ e.preventDefault();serr.textContent='';for(const el of sform.elements)el.classList.add('touched')
+ if(!sform.reportValidity())return
+ const f=sform.elements,email=f.email.value.trim()
+ if(f._honey.value){showOk('Ticket submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.');return}
+ const ticket=ticketRef(),body={}
+ for(const k of ['name','email','phone','pack','issue','payment_id','utr','paid_on','amount','message'])body[k]=f[k].value.trim()
+ body.ticket=ticket;body._subject='Support '+ticket+': '+body.issue+' — '+body.pack;body._replyto=email;body._template='table'
+ sbtn.disabled=true;const label=sbtn.textContent;sbtn.textContent='Sending…'
+ try{
+  const res=await fetch(SUPPORT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+  const data=await res.json().catch(()=>({}))
+  if(!(res.ok&&(data.success===true||data.success==='true')))throw new Error('failed')
+  showOk('Ticket '+ticket+' submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.')
+ }catch{
+  serr.textContent="Couldn't send your ticket. Please try again, or DM us on Instagram with your payment ID. "
+  const a=document.createElement('a');a.href='https://www.instagram.com/talesoflightanddark/';a.target='_blank';a.rel='noopener';a.textContent='Instagram';serr.append(a)
+  sbtn.disabled=false;sbtn.textContent=label
+ }
+})
+{const q=new URLSearchParams(location.search).get('pack'),m={audio:'Audio & Voice — ₹199',video:'3D Video — ₹399',bundle:'Complete Bundle — ₹499'};if(m[q])sform.elements.pack.value=m[q]}
+</script>
+</body>
+</html>
