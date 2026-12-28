@@ -158,6 +158,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 .modal.warn .pdf{display:inline-block;margin:0 0 14px;color:var(--gold);font-weight:700;text-decoration:underline}
 .modal.warn .ok{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px;font-weight:700;cursor:pointer}
 .modal.warn .ok input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#f5b547}
+.modal.warn .em{display:block;margin:0 0 16px;font-weight:700}.modal.warn .em input{display:block;width:100%;margin-top:6px;min-height:46px;padding:0 12px;font:inherit;border-radius:8px;border:1px solid #444;background:#15151b;color:#fff;box-sizing:border-box}
 .modal.warn .acts{display:flex;gap:10px;flex-wrap:wrap}
 .modal.warn .acts .btn{flex:1 1 180px;min-height:48px;text-align:center}
 .modal.warn .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -232,7 +233,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <h2>Three steps</h2>
 <ol class="steps">
 <li><strong>Pay on Razorpay</strong><br><span data-store="Pay on Razorpay. Read the short checklist, then pay.">Pay on Razorpay and enter your email at checkout.</span></li>
-<li><strong>Get the ZIP</strong><br><span data-store="Download the ZIP instantly on the page. Lost it? Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID and email. Unzip it; each folder has a <code>SKILL.md</code>.">Get the ZIP by email and unzip it. Each folder has a <code>SKILL.md</code>.</span></li>
+<li><strong>Get the ZIP</strong><br><span data-store="Download the ZIP instantly on the page. Lost it? Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID, phone and email. Unzip it; each folder has a <code>SKILL.md</code>.">Get the ZIP by email and unzip it. Each folder has a <code>SKILL.md</code>.</span></li>
 <li><strong>Add it and create</strong><br>Add the folder to your AI coding assistant's skills (Claude Code: <code>~/.claude/skills/</code>, Codex: <code>~/.agents/skills/</code>, Antigravity: <code>~/.gemini/config/skills/</code>), start a new session and describe your story idea. <a class="inl" href="#free">See the free guide</a>.</li>
 </ol>
 </div></section>
@@ -343,7 +344,7 @@ function storeBuy(){
   const pk=document.createElement('p');pk.className='pk';pk.textContent=res.name
   const a=document.createElement('a');a.className='btn gold big';a.href=safeUrl(res.download_url)||'#';a.setAttribute('download','');a.textContent='Download '+res.name+' ZIP'
   const pid=document.createElement('p');pid.className='pid';pid.textContent='Payment ID: '+res.payment_id
-  const k=document.createElement('p');k.className='keep';k.append('This link works for 24 hours. Lost it? Get it again any time at ');const dl=document.createElement('a');dl.className='inl';dl.href='download.html';dl.textContent='download.html';k.append(dl,' with your payment ID and email.')
+  const k=document.createElement('p');k.className='keep';k.append('This link works for 24 hours. Lost it? Get it again any time at ');const dl=document.createElement('a');dl.className='inl';dl.href='download.html';dl.textContent='download.html';k.append(dl,' with your payment ID, phone and email.')
   m.append(x,h,pk,a,pid,k);back.append(m);document.body.append(back)
   const prevOv=document.body.style.overflow;document.body.style.overflow='hidden'
   const close=()=>{document.removeEventListener('keydown',key,true);back.remove();document.body.style.overflow=prevOv;opener.focus()}
@@ -360,6 +361,7 @@ function storeBuy(){
  }
  // pre-payment prerequisites warning (all packs except guidance, which is a call booking)
  function warn(opener,onContinue){
+  const EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/
   const pack=opener.dataset.key,heavy=pack==='video'||pack==='bundle'
   const back=document.createElement('div');back.className='mback'
   const m=document.createElement('div');m.className='modal warn';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','wt')
@@ -380,12 +382,14 @@ function storeBuy(){
   const cb=document.createElement('input');cb.type='checkbox'
   const lt=document.createElement('span');lt.textContent='I have these, or I will set them up.'
   lab.append(cb,lt)
+  const el=document.createElement('label');el.className='em';el.append('Your email (for your receipt and to re-download later)')
+  const ei=document.createElement('input');ei.type='email';ei.name='email';ei.required=true;ei.autocomplete='email';ei.maxLength=254;el.append(ei)
   const acts=document.createElement('div');acts.className='acts'
   const go=document.createElement('button');go.type='button';go.className='btn gold';go.disabled=true;go.textContent='Continue to payment'
   const cancel=document.createElement('button');cancel.type='button';cancel.className='btn outline';cancel.textContent='Cancel'
   acts.append(go,cancel)
   const rf=document.createElement('p');rf.className='keep';rf.textContent='Refunds: no refunds after the ZIP is delivered; full refund if we fail to deliver.'
-  m.append(x,h,pk,ul,pdf,lab,acts,rf);back.append(m);document.body.append(back)
+  m.append(x,h,pk,ul,pdf,lab,el,acts,rf);back.append(m);document.body.append(back)
   const prevOv=document.body.style.overflow;document.body.style.overflow='hidden'
   const close=()=>{document.removeEventListener('keydown',key,true);back.remove();document.body.style.overflow=prevOv;opener.focus()}
   function key(e){
@@ -397,8 +401,9 @@ function storeBuy(){
   }
   document.addEventListener('keydown',key,true);x.onclick=close;cancel.onclick=close
   back.addEventListener('mousedown',e=>{if(e.target===back)close()})
-  cb.addEventListener('change',()=>{go.disabled=!cb.checked})
-  go.onclick=()=>{if(go.disabled)return;close();onContinue()}
+  const upd=()=>{go.disabled=!(cb.checked&&EM.test(ei.value.trim()))}
+  cb.addEventListener('change',upd);ei.addEventListener('input',upd)
+  go.onclick=()=>{if(go.disabled)return;close();onContinue(ei.value.trim().toLowerCase())}
   cb.focus()
  }
  let wEl=null,wOpener=null
@@ -421,11 +426,11 @@ function storeBuy(){
   document.removeEventListener('keydown',wKey,true);wEl.remove()
   if(had&&wOpener)wOpener.focus()
  }
- async function start(b){
+ async function start(b,email){
   if(b.getAttribute('aria-busy')==='true')return
   const label=b.textContent,busy=t=>{b.textContent=t},free=()=>{hideWait();b.removeAttribute('aria-busy');b.removeAttribute('aria-disabled');b.textContent=label}
   b.setAttribute('aria-busy','true');b.setAttribute('aria-disabled','true');busy('Opening checkout…');clearErr(b);showWait('Opening secure checkout…',b)
-  const o=await post('/api/order',{pack:b.dataset.key})
+  const o=await post('/api/order',email?{pack:b.dataset.key,email}:{pack:b.dataset.key})
   if(o.status!==200||!o.data.order_id){free();showErr(b,o.status===429?MSG.rate_limited:MSG[o.data.error]||MSG.razorpay_error);return}
   try{await loadSdk()}catch{free();showErr(b,"We couldn't load the payment window. Check your connection and try again.");return}
   const d=o.data
@@ -447,12 +452,12 @@ function storeBuy(){
    const code=r.status===202?'pending':r.data.error
    showErr(b,PMSG[code]||(r.status===0?"We couldn't reach the store to confirm your payment.":"We couldn't confirm your payment."),pay)
   }
-  const rz=new Razorpay({key:d.key_id,order_id:d.order_id,amount:d.amount,currency:d.currency,name:'Tales Of Light And Dark',description:d.name,theme:{color:'#f5b547'},handler:finish,modal:{ondismiss:()=>{if(!paying)free()}}})
+  const rz=new Razorpay({key:d.key_id,order_id:d.order_id,amount:d.amount,currency:d.currency,name:'Tales Of Light And Dark',description:d.name,theme:{color:'#f5b547'},...(email?{prefill:{email}}:{}),handler:finish,modal:{ondismiss:()=>{if(!paying)free()}}})
   rz.open();if(!paying)hideWait()
  }
  for(const b of document.querySelectorAll('.buy')){
   b.removeAttribute('href');b.setAttribute('role','button');b.tabIndex=0
-  const go=()=>{if(b.getAttribute('aria-busy')==='true')return;if(b.dataset.key==='guidance')start(b);else warn(b,()=>start(b))}
+  const go=()=>{if(b.getAttribute('aria-busy')==='true')return;if(b.dataset.key==='guidance')start(b);else warn(b,em=>start(b,em))}
   b.addEventListener('click',go)
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})
  }
