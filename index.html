@@ -233,7 +233,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <h2>Three steps</h2>
 <ol class="steps">
 <li><strong>Pay on Razorpay</strong><br><span data-store="Pay on Razorpay. Read the short checklist, then pay.">Pay on Razorpay and enter your email at checkout.</span></li>
-<li><strong>Get the ZIP</strong><br><span data-store="Download the ZIP instantly on the page. Lost it? Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID, phone and email. Unzip it; each folder has a <code>SKILL.md</code>.">Get the ZIP by email and unzip it. Each folder has a <code>SKILL.md</code>.</span></li>
+<li><strong>Get the ZIP</strong><br><span data-store="Download the ZIP instantly on the page. Lost it? Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID and phone or email. Unzip it; each folder has a <code>SKILL.md</code>.">Get the ZIP by email and unzip it. Each folder has a <code>SKILL.md</code>.</span></li>
 <li><strong>Add it and create</strong><br>Add the folder to your AI coding assistant's skills (Claude Code: <code>~/.claude/skills/</code>, Codex: <code>~/.agents/skills/</code>, Antigravity: <code>~/.gemini/config/skills/</code>), start a new session and describe your story idea. <a class="inl" href="#free">See the free guide</a>.</li>
 </ol>
 </div></section>
@@ -266,7 +266,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <details><summary>Are voices included?</summary><p>No voice subscriptions, API credits or recordings are included. The skill asks which you want: a free local voice (sounds robotic), ElevenLabs (paid, recommended, your own account), or your own recordings. Timestamped audio can drive Hindi word highlighting and mouth movement. Manual subtitles also work.</p></details>
 <details><summary>Can I use Audio &amp; Voice on its own?</summary><p>Yes. Use it to prepare dialogue, direct voices and mix your recordings into a WAV file. The local mixer requires Python and FFmpeg. You can use the finished audio with any video editor.</p></details>
 <details><summary>How will I receive my purchase?</summary><p><span data-store="Pay at Razorpay checkout. A download button appears on this page as soon as the payment is confirmed. Keep your payment ID — you can get a fresh link any time from">Choose a pack and enter your delivery email at Razorpay checkout. After we manually verify the payment, we'll send the matching ZIP to that address. Keep your payment ID for reference. Delivery is not instant.</span> <span id="lostfaq" hidden><a class="inl" href="download.html">Lost your download?</a>.</span></p></details>
-<details><summary>I paid but didn't get my ZIP — what now?</summary><p data-store="Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID and checkout email. Still stuck? <a class='inl' href='support.html'>Raise a ticket</a> on the support page."><a class="inl" href="support.html">Raise a ticket</a> on the support page with your Razorpay payment ID. We check the payment and reply by email.</p></details>
+<details><summary>I paid but didn't get my ZIP — what now?</summary><p data-store="Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID and phone or email. Still stuck? <a class='inl' href='support.html'>Raise a ticket</a> on the support page."><a class="inl" href="support.html">Raise a ticket</a> on the support page with your Razorpay payment ID. We check the payment and reply by email.</p></details>
 <details><summary>Can you help me make my first reel?</summary><p>Yes — <a class="inl" href="#guidance">book personal guidance</a> (₹2,499) above. After paying, tell me what you want to talk about and build, and I'll reply to get started.</p></details>
 <details><summary>Does it work on phone?</summary><p>You can buy and watch the shorts on your phone. Making films needs a computer.</p></details>
 </div></section>
@@ -344,7 +344,7 @@ function storeBuy(){
   const pk=document.createElement('p');pk.className='pk';pk.textContent=res.name
   const a=document.createElement('a');a.className='btn gold big';a.href=safeUrl(res.download_url)||'#';a.setAttribute('download','');a.textContent='Download '+res.name+' ZIP'
   const pid=document.createElement('p');pid.className='pid';pid.textContent='Payment ID: '+res.payment_id
-  const k=document.createElement('p');k.className='keep';k.append('This link works for 24 hours. Lost it? Get it again any time at ');const dl=document.createElement('a');dl.className='inl';dl.href='download.html';dl.textContent='download.html';k.append(dl,' with your payment ID, phone and email.')
+  const k=document.createElement('p');k.className='keep';k.append('This link works for 24 hours. Lost it? Get it again any time at ');const dl=document.createElement('a');dl.className='inl';dl.href='download.html';dl.textContent='download.html';k.append(dl,' with your payment ID and phone or email.')
   m.append(x,h,pk,a,pid,k);back.append(m);document.body.append(back)
   const prevOv=document.body.style.overflow;document.body.style.overflow='hidden'
   const close=()=>{document.removeEventListener('keydown',key,true);back.remove();document.body.style.overflow=prevOv;opener.focus()}

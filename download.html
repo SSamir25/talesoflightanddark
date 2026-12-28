@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get your download — Tales Of Light And Dark</title>
-<meta name="description" content="Lost your download link? Get it again with your Razorpay payment ID, phone number and email.">
+<meta name="description" content="Lost your download link? Get it again with your Razorpay payment ID and the phone number or email you used at checkout.">
 <link rel="icon" href="media/emblem.png">
 <style>
 
@@ -169,13 +169,12 @@ footer p{margin-bottom:8px;max-width:75ch}
 <p><a class="inl" href="index.html">← Back to the kit</a></p>
 <div class="eyebrow">Download</div>
 <h2>Lost your download?</h2>
-<p class="lead" id="lead">Enter your payment ID, phone number and email to get your download link again.</p>
+<p class="lead" id="lead">Enter your payment ID and the phone number or email you used to get your download link again.</p>
 <p id="nostore" class="sok" hidden>Downloads are sent by email after we verify your payment. Haven't got yours? <a class="inl" href="support.html">Raise a ticket</a>.</p>
 <form id="sform" class="sform" novalidate hidden>
 <div class="fgrid">
 <label>Razorpay Payment ID<input name="payment_id" required placeholder="pay_XXXXXXXXXXXXXX" pattern="pay_[A-Za-z0-9]{6,}" autocomplete="off"><small>In the Razorpay receipt email. Starts with pay_.</small></label>
-<label>Phone number used at checkout<input name="contact" type="tel" required autocomplete="tel"><small>The phone number you entered in the Razorpay window.</small></label>
-<label>Email used at checkout<input name="email" type="email" required autocomplete="email"></label>
+<label>Phone number or email used at checkout<input name="id" type="text" required autocomplete="off"><small>Either one works.</small></label>
 </div>
 <div id="serr" class="serr" aria-live="polite"></div>
 <button class="btn gold" type="submit" id="sbtn">Get my download</button>
@@ -207,12 +206,12 @@ else{
  sform.addEventListener('submit',async e=>{
   e.preventDefault();serr.textContent='';for(const el of sform.elements)el.classList.add('touched')
   if(!sform.reportValidity())return
-  const f=sform.elements,body={payment_id:f.payment_id.value.trim(),contact:f.contact.value.trim(),email:f.email.value.trim()}
+  const f=sform.elements,body={payment_id:f.payment_id.value.trim(),id:f.id.value.trim()}
   sbtn.disabled=true;sbtn.textContent='Checking…'
   let r,d
   try{r=await fetch(STORE_API+'/api/recover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});d=await r.json().catch(()=>({}))}
   catch{return fail("Couldn't reach the store. Check your connection and try again, or ",link('support.html','raise a ticket'),'.')}
-  if(r.status===404)return fail("We couldn't find a paid order with that payment ID, phone and email. Check all three, or ",link('support.html','raise a ticket'),'.')
+  if(r.status===404)return fail("We couldn't find a paid order with that payment ID and phone or email. Check both, or ",link('support.html','raise a ticket'),'.')
   if(r.status===429)return fail('Too many tries — wait an hour or ',link('support.html','raise a ticket'),'.')
   let u=null;try{const x=new URL(d.download_url);if(x.protocol==='https:')u=x.href}catch{}
   if(r.ok&&d.status==='paid'&&d.next==='guidance'){
