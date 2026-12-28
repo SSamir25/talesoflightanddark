@@ -38,8 +38,9 @@ header{position:sticky;top:0;z-index:10;background:#0b0b0ff2;border-bottom:1px s
 .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .icon:hover{background:#ffffff14}
 .nav .btn{min-height:40px;padding:0 16px;font-size:14px}
-.hero{position:relative;padding:0;min-height:560px;display:flex;align-items:center;background:#000 url(media/banner.jpg) 70% center/cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0fee 0%,#0b0b0fb0 55%,#0b0b0f66),linear-gradient(0deg,var(--base),transparent 40%)}
+.hero{position:relative;padding:0;min-height:560px;display:flex;align-items:center;background:#000 url(media/banner.jpg) center/cover}
+@media(max-width:700px){.hero{background-position:70% center}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0fee 0%,#0b0b0fb0 50%,#0b0b0f33),linear-gradient(0deg,var(--base),transparent 40%)}
 .hero .wrap{position:relative;padding-block:72px;width:100%}
 .hero h1{font:400 clamp(40px,9vw,76px)/1.25 Yatra,serif;margin-bottom:16px;max-width:14ch}
 .hero p.sub{color:#ece9f0;font-size:clamp(16px,2.4vw,19px);max-width:56ch;margin-bottom:28px}

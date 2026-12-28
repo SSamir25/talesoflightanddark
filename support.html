@@ -187,6 +187,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <ul class="honest safe"><li>Never share your card number, CVV, UPI PIN or OTP — we will never ask for them.</li></ul>
 <div id="serr" class="serr" aria-live="polite"></div>
 <button class="btn gold" type="submit" id="sbtn">Submit ticket</button>
+<p id="swait" class="note" role="status" aria-live="polite" hidden></p>
 </form>
 <div id="sok" class="sok" hidden tabindex="-1"></div>
 </div></section>
@@ -219,16 +220,24 @@ sform.addEventListener('submit',async e=>{
  for(const k of ['name','email','phone','pack','issue','payment_id','utr','paid_on','amount','message'])body[k]=f[k].value.trim()
  body.ticket=ticket;body._subject='Support '+ticket+': '+body.issue+' — '+body.pack;body._replyto=email;body._template='table'
  sbtn.disabled=true;const label=sbtn.textContent;sbtn.textContent='Sending…'
+ const swait=document.getElementById('swait');swait.hidden=false;swait.textContent='Sending ticket '+ticket+'… this can take up to a minute. Please keep this page open.'
+ const SEND_TIMEOUT_MS=window.SEND_TIMEOUT_MS||60000,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),SEND_TIMEOUT_MS)
  try{
-  const res=await fetch(SUPPORT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+  const res=await fetch(SUPPORT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctrl.signal})
   const data=await res.json().catch(()=>({}))
   if(!(res.ok&&(data.success===true||data.success==='true')))throw new Error('failed')
   showOk('Ticket '+ticket+' submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.')
- }catch{
+ }catch(err){
+  if(err&&err.name==='AbortError'){
+   serr.textContent="This is taking longer than usual. Ticket "+ticket+" may still reach us — please don't submit it again. If you don't hear back within 24 hours, DM us on "
+   const a=document.createElement('a');a.href='https://www.instagram.com/talesoflightanddark/';a.target='_blank';a.rel='noopener';a.textContent='Instagram';serr.append(a)
+   sbtn.disabled=false;sbtn.textContent=label
+   return
+  }
   serr.textContent="Couldn't send your ticket. Please try again, or DM us on Instagram with your payment ID. "
   const a=document.createElement('a');a.href='https://www.instagram.com/talesoflightanddark/';a.target='_blank';a.rel='noopener';a.textContent='Instagram';serr.append(a)
   sbtn.disabled=false;sbtn.textContent=label
- }
+ }finally{clearTimeout(timer);swait.hidden=true}
 })
 {const q=new URLSearchParams(location.search).get('pack'),m={audio:'Audio & Voice — ₹199',video:'3D Video — ₹399',bundle:'Complete Bundle — ₹499',guidance:'Personal guidance — ₹2,499'};if(m[q])sform.elements.pack.value=m[q]}
 </script>
