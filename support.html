@@ -211,10 +211,13 @@ sform.addEventListener("focusout",e=>e.target.classList&&e.target.classList.add(
 sform.elements.paid_on.max=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
 function ticketRef(){const d=new Date(),p=n=>String(n).padStart(2,'0'),c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',r=crypto.getRandomValues(new Uint8Array(4));return 'TLD-'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'-'+[...r].map(x=>c[x%36]).join('')}
 function showOk(text){sform.hidden=true;sok.hidden=false;sok.textContent=text;sok.focus()}
+const FIELD_LABELS=()=>Object.fromEntries([...sform.elements].filter(el=>el.name&&el.closest('label')).map(el=>[el.name,[...el.closest('label').childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\s*\(optional\)/,'').trim()||el.name]))
+if(STORE_API){sform.elements.phone.required=true;const l=sform.elements.phone.closest('label').firstChild;l.textContent=l.textContent.replace(' (optional)','')}
 sform.addEventListener('submit',async e=>{
  e.preventDefault();serr.textContent='';for(const el of sform.elements)el.classList.add('touched')
  if(!sform.reportValidity())return
  const f=sform.elements,email=f.email.value.trim()
+ if(STORE_API)return storeSend(f,email)
  if(f._honey.value){showOk('Ticket submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.');return}
  const ticket=ticketRef(),body={}
  for(const k of ['name','email','phone','pack','issue','payment_id','utr','paid_on','amount','message'])body[k]=f[k].value.trim()
@@ -239,6 +242,29 @@ sform.addEventListener('submit',async e=>{
   sbtn.disabled=false;sbtn.textContent=label
  }finally{clearTimeout(timer);swait.hidden=true}
 })
+async function storeSend(f,email){
+ const body={kind:'support'}
+ for(const k of ['name','email','phone','pack','issue','payment_id','utr','paid_on','amount','message'])body[k]=f[k].value.trim()
+ body._honey=f._honey.value
+ sbtn.disabled=true;const label=sbtn.textContent;sbtn.textContent='Sending…'
+ const swait=document.getElementById('swait');swait.hidden=false;swait.textContent='Sending your ticket… this can take up to a minute. Please keep this page open.'
+ const SEND_TIMEOUT_MS=window.SEND_TIMEOUT_MS||60000,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),SEND_TIMEOUT_MS)
+ const ig=()=>{const a=document.createElement('a');a.href='https://www.instagram.com/talesoflightanddark/';a.target='_blank';a.rel='noopener';a.textContent='Instagram';serr.append(a)}
+ try{
+  const res=await fetch(STORE_API+'/api/ticket',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctrl.signal})
+  const data=await res.json().catch(()=>({}))
+  if(res.ok&&data.ok&&data.ref){showOk('Ticket '+data.ref+' submitted. We\'ll reply to '+email+'. Keep your Razorpay payment ID handy.');return}
+  if(res.status===400&&data.error==='bad_request'&&Array.isArray(data.fields)&&data.fields.length){
+   const L=FIELD_LABELS();serr.textContent='Please check: '+data.fields.map(k=>L[k]||k).join(', ')
+  }else if(res.status===429){serr.textContent='Too many tries — please wait an hour, or DM us on ';ig()}
+  else{serr.textContent="Couldn't send your ticket. Please try again, or DM us on Instagram with your payment ID. ";ig()}
+  sbtn.disabled=false;sbtn.textContent=label
+ }catch(err){
+  if(err&&err.name==='AbortError')serr.textContent="This is taking longer than usual. Your ticket may still reach us — please don't submit it again. If you don't hear back within 24 hours, DM us on "
+  else serr.textContent="Couldn't send your ticket. Please try again, or DM us on Instagram with your payment ID. "
+  ig();sbtn.disabled=false;sbtn.textContent=label
+ }finally{clearTimeout(timer);swait.hidden=true}
+}
 {const q=new URLSearchParams(location.search).get('pack'),m={audio:'Audio & Voice — ₹199',video:'3D Video — ₹399',bundle:'Complete Bundle — ₹499',guidance:'Personal guidance — ₹2,499'};if(m[q])sform.elements.pack.value=m[q]}
 </script>
 </body>

@@ -83,6 +83,11 @@ header{position:sticky;top:0;z-index:10;background:#0b0b0ff2;border-bottom:1px s
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;max-width:820px}
 summary{cursor:pointer;padding:16px 18px;font-weight:700}
 details p{padding:0 18px 16px;color:var(--fade)}
+.fcard{display:flex;flex-direction:column;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:760px}
+.fcard img{width:100%;max-width:240px;height:auto;border-radius:10px;align-self:center}
+.fcard h3{font-size:22px;margin-bottom:8px}.fcard p{color:#ece9f0;margin-bottom:10px}
+.fmeta{color:var(--fade);font-size:14px;margin-bottom:16px}
+@media(min-width:700px){.fcard{flex-direction:row;align-items:center}.fcard img{width:200px;flex:none}}
 footer{border-top:1px solid #ffffff14;padding:40px 0 100px;color:var(--fade);font-size:14px}
 footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
 footer p{margin-bottom:8px;max-width:75ch}
@@ -128,6 +133,27 @@ footer p{margin-bottom:8px;max-width:75ch}
 .gbuy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .gbuy .note{margin:0}
 @media(min-width:760px){.gpanel{grid-template-columns:1fr 280px;align-items:center;padding:36px;gap:40px}}
+.buyerr{color:#ffb4ab;font-weight:700;font-size:15px;margin:10px 0 0;max-width:46ch}.buyerr a{text-decoration:underline}
+.buy[aria-busy=true]{opacity:.7;cursor:wait}
+.mback{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.modal{width:100%;max-width:480px;background:var(--panel);border:2px solid var(--gold);border-radius:20px;padding:28px 24px;text-align:center;position:relative}
+.modal h2{font-size:clamp(22px,6vw,28px);margin-bottom:6px}
+.modal .pk{color:var(--gold);font-weight:800;font-size:18px;margin-bottom:18px}
+.modal .btn.big{width:100%;min-height:60px;font-size:18px;text-align:center;line-height:1.25;padding:10px 18px}
+.modal .pid{margin:16px 0 8px;font-size:14px;overflow-wrap:anywhere}
+.modal .keep{color:var(--fade);font-size:14px}
+.modal .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1}
+.modal .x:hover{background:#ffffff14}
+.modal.warn{text-align:left}
+.modal.warn h2{padding-right:36px}
+.modal.warn ul{margin:0 0 14px;padding-left:20px;color:#ece9f0}.modal.warn li{margin-bottom:8px}
+.modal.warn .pdf{display:inline-block;margin:0 0 14px;color:var(--gold);font-weight:700;text-decoration:underline}
+.modal.warn .ok{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px;font-weight:700;cursor:pointer}
+.modal.warn .ok input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#f5b547}
+.modal.warn .acts{display:flex;gap:10px;flex-wrap:wrap}
+.modal.warn .acts .btn{flex:1 1 180px;min-height:48px;text-align:center}
+.modal.warn .btn[disabled]{opacity:.45;cursor:not-allowed}
+.modal.warn .keep{margin:12px 0 0}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -173,7 +199,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <article class="card"><h3>3D Video</h3><div class="prow"><div class="price">₹399</div><span class="pill">Save ₹100</span></div><div class="cmp">Similar kits elsewhere <s>₹499</s></div><ul><li>Editable Three.js scenes and character rigs</li><li>5 full-size Hanuman Ji references</li><li>Hindi captions, covers and MP4 tools</li></ul><a class="btn outline buy" data-key="video" data-price="399">Buy — ₹399</a></article>
 <article class="card best"><span class="badge">Best value</span><h3>Complete Bundle</h3><div class="prow"><div class="price">₹499</div><span class="pill">Save ₹299</span></div><div class="cmp">Similar kits elsewhere <s>₹798</s></div><ul><li>Everything in Audio &amp; Voice</li><li>Everything in 3D Video</li><li>Both skills together in one ZIP</li></ul><a class="btn gold buy" data-key="bundle" data-price="499">Buy — ₹499</a></article>
 </div>
-<p class="note">One-time payment via Razorpay (UPI, cards, netbanking). Enter your email at checkout — we verify the payment and email your ZIP. Delivery is manual, not instant.</p>
+<p class="note" data-store="One-time payment via Razorpay (UPI, cards, netbanking). Your download button appears right after payment — no waiting.">One-time payment via Razorpay (UPI, cards, netbanking). Enter your email at checkout — we verify the payment and email your ZIP. Delivery is manual, not instant.</p>
 <p class="note"><a class="inl" href="support.html">Payment problem? Raise a ticket →</a></p>
 </div></section>
 
@@ -197,10 +223,19 @@ footer p{margin-bottom:8px;max-width:75ch}
 <div class="eyebrow">How it works</div>
 <h2>Three steps</h2>
 <ol class="steps">
-<li><strong>Pay on Razorpay</strong><br>Pay on Razorpay and enter your email at checkout.</li>
-<li><strong>Get the ZIP</strong><br>Get the ZIP by email and unzip it. Each folder has a <code>SKILL.md</code>.</li>
-<li><strong>Add it and create</strong><br>Add the folder to your AI coding assistant's skills (Claude Code: <code>~/.claude/skills/</code>, Codex: <code>~/.codex/skills/</code>), start a new session and describe your story idea.</li>
+<li><strong>Pay on Razorpay</strong><br><span data-store="Pay on Razorpay. Read the short checklist, then pay.">Pay on Razorpay and enter your email at checkout.</span></li>
+<li><strong>Get the ZIP</strong><br><span data-store="Download the ZIP instantly on the page. Lost it? Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID and email. Unzip it; each folder has a <code>SKILL.md</code>.">Get the ZIP by email and unzip it. Each folder has a <code>SKILL.md</code>.</span></li>
+<li><strong>Add it and create</strong><br>Add the folder to your AI coding assistant's skills (Claude Code: <code>~/.claude/skills/</code>, Codex: <code>~/.agents/skills/</code>, Antigravity: <code>~/.gemini/config/skills/</code>), start a new session and describe your story idea. <a class="inl" href="#free">See the free guide</a>.</li>
 </ol>
+</div></section>
+
+<section id="free"><div class="wrap">
+<div class="eyebrow">Free resources</div>
+<h2>Free guide</h2>
+<article class="fcard">
+<img src="media/how-to-use-skill-cover.webp" width="360" height="510" alt="Cover of the How to use this skill guide" loading="lazy">
+<div class="ftxt"><h3>How to use this skill</h3><p>Install the pack in Claude Code, Codex or Antigravity, start your first chat, pick a voice and fix common snags.</p><div class="fmeta">PDF · 6 pages · free</div><a class="btn gold" href="media/how-to-use-skill.pdf" target="_blank" rel="noopener">Download free PDF</a></div>
+</article>
 </div></section>
 
 <section id="before"><div class="wrap">
@@ -208,7 +243,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <h2>Please read this first</h2>
 <ul class="honest">
 <li>Your shorts will not look identical to the channel's.</li>
-<li>No voices, API credits or recordings are included. Bring your own recordings or voice service.</li>
+<li>No voices, API credits or recordings are included. Choose a free local voice (robotic), ElevenLabs (paid, recommended) or your own recordings.</li>
 <li>Local rendering needs a computer with Python, Node.js, Chrome or Chromium, FFmpeg and a Devanagari font.</li>
 <li>Views and income are not guaranteed.</li>
 <li>Do not reuse the channel's name or characters as your own brand.</li>
@@ -219,10 +254,10 @@ footer p{margin-bottom:8px;max-width:75ch}
 <div class="eyebrow">FAQ</div>
 <h2>Questions</h2>
 <details><summary>What do I need to make a film?</summary><p>Use a coding assistant that reads SKILL.md for the creative work. Local rendering needs a computer with Python, Node.js, Chrome or Chromium, FFmpeg and a Devanagari font. The kit includes Three.js.</p></details>
-<details><summary>Are voices included?</summary><p>Supply your own recordings. Timestamped audio can drive Hindi word highlighting and mouth movement. Manual subtitles also work. No voice subscriptions, API credits or recordings are included.</p></details>
+<details><summary>Are voices included?</summary><p>No voice subscriptions, API credits or recordings are included. The skill asks which you want: a free local voice (sounds robotic), ElevenLabs (paid, recommended, your own account), or your own recordings. Timestamped audio can drive Hindi word highlighting and mouth movement. Manual subtitles also work.</p></details>
 <details><summary>Can I use Audio &amp; Voice on its own?</summary><p>Yes. Use it to prepare dialogue, direct voices and mix your recordings into a WAV file. The local mixer requires Python and FFmpeg. You can use the finished audio with any video editor.</p></details>
-<details><summary>How will I receive my purchase?</summary><p>Choose a pack and enter your delivery email at Razorpay checkout. After we manually verify the payment, we'll send the matching ZIP to that address. Keep your payment ID for reference. Delivery is not instant.</p></details>
-<details><summary>I paid but didn't get my ZIP — what now?</summary><p><a class="inl" href="support.html">Raise a ticket</a> on the support page with your Razorpay payment ID. We check the payment and reply by email.</p></details>
+<details><summary>How will I receive my purchase?</summary><p><span data-store="Pay at Razorpay checkout. A download button appears on this page as soon as the payment is confirmed. Keep your payment ID — you can get a fresh link any time from">Choose a pack and enter your delivery email at Razorpay checkout. After we manually verify the payment, we'll send the matching ZIP to that address. Keep your payment ID for reference. Delivery is not instant.</span> <span id="lostfaq" hidden><a class="inl" href="download.html">Lost your download?</a>.</span></p></details>
+<details><summary>I paid but didn't get my ZIP — what now?</summary><p data-store="Use <a class='inl' href='download.html'>Lost your download?</a> with your payment ID and checkout email. Still stuck? <a class='inl' href='support.html'>Raise a ticket</a> on the support page."><a class="inl" href="support.html">Raise a ticket</a> on the support page with your Razorpay payment ID. We check the payment and reply by email.</p></details>
 <details><summary>Can you help me make my first reel?</summary><p>Yes — <a class="inl" href="#guidance">book personal guidance</a> (₹2,499) above. After paying, tell me what you want to talk about and build, and I'll reply to get started.</p></details>
 <details><summary>Does it work on phone?</summary><p>You can buy and watch the shorts on your phone. Making films needs a computer.</p></details>
 </div></section>
@@ -237,12 +272,13 @@ footer p{margin-bottom:8px;max-width:75ch}
 <p>Paid packs are for a single buyer; you may use them for your own and client work but not resell or share the files.</p>
 <p>Refunds: no refunds after the ZIP is delivered; full refund if we fail to deliver.</p>
 <p>Payments are processed by Razorpay. We never ask for your PIN or OTP.</p>
-<p><a class="inl" href="support.html">Support</a></p>
+<p><a class="inl" href="support.html">Support</a> · <a class="inl" href="#free">Free guide</a><span id="lostfoot" hidden> · <a class="inl" href="download.html">Lost your download?</a></span></p>
 <p>© 2026 Tales Of Light And Dark</p>
 </div></footer>
 
 <div class="sticky" id="sticky"><a class="btn gold" href="#store">Get the skill — from ₹199</a></div>
 
+<script src="config.js"></script>
 <script>
 const BUYERS = 0 // real number of buyers who received their ZIP; update after each fulfilled order. Badge is hidden while 0.
 const TESTIMONIALS = [] // real buyer quotes only, with their permission: { quote: '…', name: 'First name', handle: '@insta (optional)', pack: 'Complete Bundle' }
@@ -261,10 +297,137 @@ for(const [id,en,hi] of FILMS){
  a.append(img,s);li.append(a);ul.append(li)
 }
 // buy buttons
-for(const b of document.querySelectorAll('.buy')){
+if(!STORE_API)for(const b of document.querySelectorAll('.buy')){
  const url=hostedPage(PAYMENT_LINKS[b.dataset.key])
  if(url){b.href=url;b.target='_blank';b.rel='noopener'}
  else{b.removeAttribute('href');b.setAttribute('aria-disabled','true');b.textContent='Coming soon'}
+}
+else storeBuy()
+function storeBuy(){
+ for(const id of ['lostfaq','lostfoot'])document.getElementById(id).hidden=false
+ for(const e of document.querySelectorAll('[data-store]'))e.innerHTML=e.dataset.store
+ const MSG={bad_pack:"That pack isn't available right now.",razorpay_error:"We couldn't start checkout right now. Please try again in a minute.",rate_limited:"Too many attempts. Please wait a while and try again.",network:"Couldn't reach the store. Check your connection and try again."}
+ const PMSG={bad_signature:"We couldn't confirm that payment.",unknown_order:"We couldn't match that payment to an order.",amount_mismatch:"We couldn't match that payment to an order.",order_mismatch:"We couldn't match that payment to an order.",not_paid:"Your payment hasn't completed.",pending:"Your payment is still being confirmed."}
+ let sdk=null
+ const loadSdk=()=>sdk||(sdk=new Promise((ok,no)=>{
+  if(window.Razorpay)return ok()
+  const sc=document.createElement('script');sc.src=RAZORPAY_CHECKOUT_JS;sc.onload=()=>window.Razorpay?ok():(sdk=null,no(new Error('sdk')));sc.onerror=()=>{sdk=null;no(new Error('sdk'))};document.head.append(sc)
+ }))
+ async function post(path,body){
+  let r;try{r=await fetch(STORE_API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{return {status:0,data:{error:'network'}}}
+  return {status:r.status,data:await r.json().catch(()=>({}))}
+ }
+ const wait=ms=>new Promise(r=>setTimeout(r,ms))
+ function safeUrl(u){try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}}
+ function showErr(b,text,payId){
+  let e=b.parentElement.querySelector('.buyerr[data-for="'+b.dataset.key+'"]')
+  if(!e){e=document.createElement('p');e.className='buyerr';e.setAttribute('role','alert');e.dataset.for=b.dataset.key;b.after(e)}
+  e.textContent=text+' ';
+  if(payId){e.append('Do not pay again. Your payment ID is '+payId+'. ');const d=document.createElement('a');d.href='download.html';d.textContent='Get your download';e.append(d,' or ')}
+  const a=document.createElement('a');a.href='support.html';a.textContent='raise a ticket';e.append(a,'.')
+ }
+ function clearErr(b){const e=b.parentElement.querySelector('.buyerr[data-for="'+b.dataset.key+'"]');if(e)e.remove()}
+ function modal(res,opener){
+  const back=document.createElement('div');back.className='mback'
+  const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','mt')
+  const x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Close');x.textContent='×'
+  const h=document.createElement('h2');h.id='mt';h.textContent='Payment successful'
+  const pk=document.createElement('p');pk.className='pk';pk.textContent=res.name
+  const a=document.createElement('a');a.className='btn gold big';a.href=safeUrl(res.download_url)||'#';a.setAttribute('download','');a.textContent='Download '+res.name+' ZIP'
+  const pid=document.createElement('p');pid.className='pid';pid.textContent='Payment ID: '+res.payment_id
+  const k=document.createElement('p');k.className='keep';k.append('This link works for 24 hours. Lost it? Get it again any time at ');const dl=document.createElement('a');dl.className='inl';dl.href='download.html';dl.textContent='download.html';k.append(dl,' with your payment ID and email.')
+  m.append(x,h,pk,a,pid,k);back.append(m);document.body.append(back)
+  const prevOv=document.body.style.overflow;document.body.style.overflow='hidden'
+  const close=()=>{document.removeEventListener('keydown',key,true);back.remove();document.body.style.overflow=prevOv;opener.focus()}
+  function key(e){
+   if(e.key==='Escape'){e.preventDefault();close();return}
+   if(e.key!=='Tab')return
+   const f=[...m.querySelectorAll('a[href],button')],i=f.indexOf(document.activeElement)
+   if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}
+   else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}
+  }
+  document.addEventListener('keydown',key,true);x.onclick=close
+  back.addEventListener('mousedown',e=>{if(e.target===back)close()})
+  a.focus()
+ }
+ // pre-payment prerequisites warning (all packs except guidance, which is a call booking)
+ function warn(opener,onContinue){
+  const pack=opener.dataset.key,heavy=pack==='video'||pack==='bundle'
+  const back=document.createElement('div');back.className='mback'
+  const m=document.createElement('div');m.className='modal warn';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','wt')
+  const x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Close');x.textContent='×'
+  const h=document.createElement('h2');h.id='wt';h.textContent='Before you pay — what you need'
+  const art=opener.closest('article'),h3=art&&art.querySelector('h3')
+  const pk=document.createElement('p');pk.className='pk';pk.textContent=h3?h3.textContent:''
+  const ul=document.createElement('ul')
+  const items=[
+   'This is a skill for an AI coding agent, not an app. You need one of: Claude Code, OpenAI Codex, or Google Antigravity, on a laptop or desktop.',
+   'You run it by chatting with the agent. It asks whether you want a horror or god reel, then your story or reference.',
+   'Voice: free local voice (robotic), ElevenLabs (paid, recommended), or your own recordings.',
+   heavy?'Software: Python 3.10+, Node.js 22+, FFmpeg and Chrome or Chromium. A computer with a decent GPU is recommended.':'Software: Python 3.10+ and FFmpeg.'
+  ]
+  for(const t of items){const li=document.createElement('li');li.textContent=t;ul.append(li)}
+  const pdf=document.createElement('a');pdf.className='pdf';pdf.href='media/how-to-use-skill.pdf';pdf.target='_blank';pdf.rel='noopener';pdf.textContent='Free resource: How to use this skill (PDF)'
+  const lab=document.createElement('label');lab.className='ok'
+  const cb=document.createElement('input');cb.type='checkbox'
+  const lt=document.createElement('span');lt.textContent='I have these, or I will set them up.'
+  lab.append(cb,lt)
+  const acts=document.createElement('div');acts.className='acts'
+  const go=document.createElement('button');go.type='button';go.className='btn gold';go.disabled=true;go.textContent='Continue to payment'
+  const cancel=document.createElement('button');cancel.type='button';cancel.className='btn outline';cancel.textContent='Cancel'
+  acts.append(go,cancel)
+  const rf=document.createElement('p');rf.className='keep';rf.textContent='Refunds: no refunds after the ZIP is delivered; full refund if we fail to deliver.'
+  m.append(x,h,pk,ul,pdf,lab,acts,rf);back.append(m);document.body.append(back)
+  const prevOv=document.body.style.overflow;document.body.style.overflow='hidden'
+  const close=()=>{document.removeEventListener('keydown',key,true);back.remove();document.body.style.overflow=prevOv;opener.focus()}
+  function key(e){
+   if(e.key==='Escape'){e.preventDefault();close();return}
+   if(e.key!=='Tab')return
+   const f=[...m.querySelectorAll('a[href],button:not(:disabled),input')],i=f.indexOf(document.activeElement)
+   if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}
+   else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}
+  }
+  document.addEventListener('keydown',key,true);x.onclick=close;cancel.onclick=close
+  back.addEventListener('mousedown',e=>{if(e.target===back)close()})
+  cb.addEventListener('change',()=>{go.disabled=!cb.checked})
+  go.onclick=()=>{if(go.disabled)return;close();onContinue()}
+  cb.focus()
+ }
+ async function start(b){
+  if(b.getAttribute('aria-busy')==='true')return
+  const label=b.textContent,busy=t=>{b.textContent=t},free=()=>{b.removeAttribute('aria-busy');b.removeAttribute('aria-disabled');b.textContent=label}
+  b.setAttribute('aria-busy','true');b.setAttribute('aria-disabled','true');busy('Opening checkout…');clearErr(b)
+  const o=await post('/api/order',{pack:b.dataset.key})
+  if(o.status!==200||!o.data.order_id){free();showErr(b,o.status===429?MSG.rate_limited:MSG[o.data.error]||MSG.razorpay_error);return}
+  try{await loadSdk()}catch{free();showErr(b,"We couldn't load the payment window. Check your connection and try again.");return}
+  const d=o.data
+  let paying=false
+  const finish=async resp=>{
+   paying=true;busy('Confirming payment…')
+   const pay=resp&&resp.razorpay_payment_id,gap=window.VERIFY_RETRY_MS||3000
+   let r
+   for(let i=0;i<=5;i++){
+    r=await post('/api/verify',{razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:pay,razorpay_signature:resp.razorpay_signature})
+    if(r.status!==202)break
+    if(i<5)await wait(gap)
+   }
+   free()
+   if(r.status===200&&r.data.status==='paid'){
+    if(r.data.next==='guidance'){location.href='request.html?payment_id='+encodeURIComponent(r.data.payment_id);return}
+    if(r.data.next==='download'&&safeUrl(r.data.download_url)){modal(r.data,b);return}
+   }
+   const code=r.status===202?'pending':r.data.error
+   showErr(b,PMSG[code]||(r.status===0?"We couldn't reach the store to confirm your payment.":"We couldn't confirm your payment."),pay)
+  }
+  const rz=new Razorpay({key:d.key_id,order_id:d.order_id,amount:d.amount,currency:d.currency,name:'Tales Of Light And Dark',description:d.name,theme:{color:'#f5b547'},handler:finish,modal:{ondismiss:()=>{if(!paying)free()}}})
+  rz.open()
+ }
+ for(const b of document.querySelectorAll('.buy')){
+  b.removeAttribute('href');b.setAttribute('role','button');b.tabIndex=0
+  const go=()=>{if(b.getAttribute('aria-busy')==='true')return;if(b.dataset.key==='guidance')start(b);else warn(b,()=>start(b))}
+  b.addEventListener('click',go)
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})
+ }
 }
 // demo video
 const v=document.getElementById('demo'),pp=document.getElementById('pp'),ppi=document.getElementById('ppi')

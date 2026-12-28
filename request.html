@@ -208,10 +208,12 @@ const sform=document.getElementById('sform'),sbtn=document.getElementById('sbtn'
 sform.addEventListener("focusout",e=>e.target.classList&&e.target.classList.add("touched"))
 function refId(){const d=new Date(),p=n=>String(n).padStart(2,'0'),c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',x=crypto.getRandomValues(new Uint8Array(4));return 'TLG-'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'-'+[...x].map(v=>c[v%36]).join('')}
 function showOk(text){sform.hidden=true;sok.hidden=false;sok.textContent=text;sok.focus()}
+const FIELD_LABELS=()=>Object.fromEntries([...sform.elements].filter(el=>el.name&&el.closest('label')).map(el=>[el.name,[...el.closest('label').childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\s*\(optional\)/,'').trim()||el.name]))
 sform.addEventListener('submit',async e=>{
  e.preventDefault();serr.textContent='';for(const el of sform.elements)el.classList.add('touched')
  if(!sform.reportValidity())return
  const f=sform.elements,email=f.email.value.trim()
+ if(STORE_API)return storeSend(f,email)
  if(f._honey.value){showOk('Request sent. I\'ll reply to '+email+' or WhatsApp.');return}
  const ref=refId(),body={}
  for(const k of ['name','email','phone','payment_id','handle','language','pack','free_time','idea'])body[k]=f[k].value.trim()
@@ -236,6 +238,30 @@ sform.addEventListener('submit',async e=>{
   sbtn.disabled=false;sbtn.textContent=label
  }finally{clearTimeout(timer);swait.hidden=true}
 })
+async function storeSend(f,email){
+ const body={kind:'guidance'}
+ for(const k of ['name','email','phone','payment_id','handle','language','pack','free_time','idea'])body[k]=f[k].value.trim()
+ body._honey=f._honey.value
+ sbtn.disabled=true;const label=sbtn.textContent;sbtn.textContent='Sending…'
+ const swait=document.getElementById('swait');swait.hidden=false;swait.textContent='Sending your request… this can take up to a minute. Please keep this page open.'
+ const SEND_TIMEOUT_MS=window.SEND_TIMEOUT_MS||60000,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),SEND_TIMEOUT_MS)
+ const ig=()=>{const a=document.createElement('a');a.href='https://www.instagram.com/talesoflightanddark/';a.target='_blank';a.rel='noopener';a.textContent='Instagram';serr.append(a)}
+ try{
+  const res=await fetch(STORE_API+'/api/ticket',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctrl.signal})
+  const data=await res.json().catch(()=>({}))
+  if(res.ok&&data.ok&&data.ref){showOk('Request '+data.ref+' sent. I\'ll reply to '+email+' or WhatsApp.');return}
+  if(res.status===400&&data.error==='bad_request'&&Array.isArray(data.fields)&&data.fields.length){
+   const L=FIELD_LABELS();serr.textContent='Please check: '+data.fields.map(k=>L[k]||k).join(', ')
+  }else if(res.status===429){serr.textContent='Too many tries — please wait an hour, or DM us on ';ig()}
+  else{serr.textContent="Couldn't send your request. Please try again, or DM us on Instagram with your payment ID. ";ig()}
+  sbtn.disabled=false;sbtn.textContent=label
+ }catch(err){
+  if(err&&err.name==='AbortError')serr.textContent="This is taking longer than usual. Your request may still reach us — please don't submit it again. If you don't hear back within 24 hours, DM us on "
+  else serr.textContent="Couldn't send your request. Please try again, or DM us on Instagram with your payment ID. "
+  ig();sbtn.disabled=false;sbtn.textContent=label
+ }finally{clearTimeout(timer);swait.hidden=true}
+}
+{const q=new URLSearchParams(location.search).get('payment_id');if(STORE_API&&q&&/^pay_[A-Za-z0-9]{6,}$/.test(q))sform.elements.payment_id.value=q}
 </script>
 </body>
 </html>
