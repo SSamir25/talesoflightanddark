@@ -135,6 +135,14 @@ footer p{margin-bottom:8px;max-width:75ch}
 @media(min-width:760px){.gpanel{grid-template-columns:1fr 280px;align-items:center;padding:36px;gap:40px}}
 .buyerr{color:#ffb4ab;font-weight:700;font-size:15px;margin:10px 0 0;max-width:46ch}.buyerr a{text-decoration:underline}
 .buy[aria-busy=true]{opacity:.7;cursor:wait}
+.buy[aria-busy=true]::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:payspin 1s linear infinite}
+#paywait{position:fixed;inset:0;z-index:60;background:#000c;display:grid;place-items:center;padding:16px}
+#paywait .modal{max-width:380px;outline:none}
+#paywait .ring{width:48px;height:48px;margin:0 auto 16px;border:5px solid #f5b54733;border-top-color:var(--gold);border-radius:50%;animation:payspin 1s linear infinite}
+#paywait .pt{font-weight:800;font-size:20px;margin:0 0 6px}
+#paywait .ps{color:var(--fade);font-size:14px;margin:0}
+@keyframes payspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#paywait .ring,.buy[aria-busy=true]::before{animation:none}}
 .mback{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:16px;overflow-y:auto}
 .modal{width:100%;max-width:480px;background:var(--panel);border:2px solid var(--gold);border-radius:20px;padding:28px 24px;text-align:center;position:relative}
 .modal h2{font-size:clamp(22px,6vw,28px);margin-bottom:6px}
@@ -282,7 +290,7 @@ footer p{margin-bottom:8px;max-width:75ch}
 <script>
 const BUYERS = 0 // real number of buyers who received their ZIP; update after each fulfilled order. Badge is hidden while 0.
 const TESTIMONIALS = [] // real buyer quotes only, with their permission: { quote: '…', name: 'First name', handle: '@insta (optional)', pack: 'Complete Bundle' }
-const PAYMENT_LINKS = { audio: 'https://rzp.io/rzp/co6Kr8hD', video: 'https://rzp.io/rzp/lgCM7TN', bundle: 'https://rzp.io/rzp/KpZFUl1C', guidance: 'https://rzp.io/rzp/qgGjJloR' } // each must be a Razorpay Payment Page/Link for the exact amount
+const PAYMENT_LINKS = { audio: 'https://rzp.io/rzp/4gbFE5t', video: 'https://rzp.io/rzp/nRZtWhrm', bundle: 'https://rzp.io/rzp/IM8Jli4', guidance: 'https://rzp.io/rzp/VYqIhDGm' } // each must be a Razorpay Payment Page/Link for the exact amount
 const IG='https://www.instagram.com/talesoflightanddark/reels/'
 const FILMS=[['laddu','Laddu Kyun Lautaya?','लड्डू क्यों लौटाया?'],['peeche','Peechhe Mat Dekhna!','पीछे मत देखना!'],['mahakaal','Meri Umr Kise Mili?','मेरी उम्र किसे मिली?'],['gaon','Pishachon Ka Gaon','पिशाचों का गाँव'],['kanha','Kanha Ne Jhootha Kaha?','कान्हा ने झूठा कहा?'],['parchhai','Parchhai Kiski Thi?','परछाई किसकी थी?']]
 const HOSTS=['rzp.io','pages.razorpay.com','razorpay.me']
@@ -393,17 +401,37 @@ function storeBuy(){
   go.onclick=()=>{if(go.disabled)return;close();onContinue()}
   cb.focus()
  }
+ let wEl=null,wOpener=null
+ const wKey=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation()}else if(e.key==='Tab'){e.preventDefault();wEl.querySelector('.modal').focus()}}
+ function showWait(t,opener){
+  if(!wEl){
+   const d=document.createElement('div');d.id='paywait'
+   const m=document.createElement('div');m.className='modal';m.setAttribute('role','status');m.setAttribute('aria-live','polite');m.tabIndex=-1
+   const r=document.createElement('div');r.className='ring';r.setAttribute('aria-hidden','true')
+   const p=document.createElement('p');p.className='pt'
+   const s=document.createElement('p');s.className='ps';s.textContent="This takes a few seconds. Please don't close this page."
+   m.append(r,p,s);d.append(m);wEl=d
+  }
+  wEl.querySelector('.pt').textContent=t
+  if(!wEl.isConnected){wOpener=opener||wOpener;document.body.append(wEl);document.addEventListener('keydown',wKey,true);wEl.querySelector('.modal').focus()}
+ }
+ function hideWait(){
+  if(!wEl||!wEl.isConnected)return
+  const had=wEl.contains(document.activeElement)
+  document.removeEventListener('keydown',wKey,true);wEl.remove()
+  if(had&&wOpener)wOpener.focus()
+ }
  async function start(b){
   if(b.getAttribute('aria-busy')==='true')return
-  const label=b.textContent,busy=t=>{b.textContent=t},free=()=>{b.removeAttribute('aria-busy');b.removeAttribute('aria-disabled');b.textContent=label}
-  b.setAttribute('aria-busy','true');b.setAttribute('aria-disabled','true');busy('Opening checkout…');clearErr(b)
+  const label=b.textContent,busy=t=>{b.textContent=t},free=()=>{hideWait();b.removeAttribute('aria-busy');b.removeAttribute('aria-disabled');b.textContent=label}
+  b.setAttribute('aria-busy','true');b.setAttribute('aria-disabled','true');busy('Opening checkout…');clearErr(b);showWait('Opening secure checkout…',b)
   const o=await post('/api/order',{pack:b.dataset.key})
   if(o.status!==200||!o.data.order_id){free();showErr(b,o.status===429?MSG.rate_limited:MSG[o.data.error]||MSG.razorpay_error);return}
   try{await loadSdk()}catch{free();showErr(b,"We couldn't load the payment window. Check your connection and try again.");return}
   const d=o.data
   let paying=false
   const finish=async resp=>{
-   paying=true;busy('Confirming payment…')
+   paying=true;busy('Confirming payment…');showWait('Confirming your payment…',b)
    const pay=resp&&resp.razorpay_payment_id,gap=window.VERIFY_RETRY_MS||3000
    let r
    for(let i=0;i<=5;i++){
@@ -420,7 +448,7 @@ function storeBuy(){
    showErr(b,PMSG[code]||(r.status===0?"We couldn't reach the store to confirm your payment.":"We couldn't confirm your payment."),pay)
   }
   const rz=new Razorpay({key:d.key_id,order_id:d.order_id,amount:d.amount,currency:d.currency,name:'Tales Of Light And Dark',description:d.name,theme:{color:'#f5b547'},handler:finish,modal:{ondismiss:()=>{if(!paying)free()}}})
-  rz.open()
+  rz.open();if(!paying)hideWait()
  }
  for(const b of document.querySelectorAll('.buy')){
   b.removeAttribute('href');b.setAttribute('role','button');b.tabIndex=0
